@@ -6,11 +6,12 @@
 
 A personal-safety Android app: shake the phone or hold the SOS button and it texts your location to trusted contacts from your own SIM — no internet needed.
 
-**Portfolio page:** https://sohaibbasharat.pro/en/projects/takoon-bede/
+**Portfolio page:** https://sohaibbasharat.pro/en/projects/takoon-bede/  
+**Live:** https://cafebazaar.ir/app/com.takoonbede.app
 
 ## Overview
 
-TakoonBede is a personal-safety app for Android: the user shakes the phone or holds the SOS button, and the app texts their location to trusted contacts from their own SIM, then keeps sending location updates until they stop it. I built it for the same client as SandooghYar, from September to October 2026.
+TakoonBede is a personal-safety app for Android: the user shakes the phone or holds the SOS button, and the app texts their location to trusted contacts from their own SIM, then keeps sending location updates until they stop it. I built it for the same client as SandooghYar, starting in September 2026, and it is published on Cafe Bazaar.
 
 Every safety feature runs on the device with no internet: shake detection, the cancellation countdown, location, SMS sending, repeated updates and Stop. An Android foreground service owns the emergency session and depends on no screen, ViewModel or network, so an internet shutdown or a server outage cannot stop an SOS.
 
@@ -19,6 +20,8 @@ The safety-critical logic — the emergency state machine, message templates wit
 Emergency contacts never leave the device and are encrypted with Room and an Android Keystore key. Users pick the sending SIM on dual-SIM phones, tune shake sensitivity and the cancel window, and run a "safe test" that checks readiness without sending a real SMS. The Jetpack Compose UI is Persian and right-to-left throughout.
 
 A Django/DRF backend on PostgreSQL and Redis handles only one-time-code login, referrals and support, and is never in the emergency path.
+
+After the Cafe Bazaar release the app gained an optional account: sign-up and sign-in with an SMS code, password recovery by SMS code and a session that stays signed in; support tickets, referral points, an update notice and updates through Cafe Bazaar itself. Emergency contacts can be picked from the address book, one tap takes the app out of battery optimisation so alerts are never deferred, and the last 30 days of device logs sync in the background. A separate Android app lets support staff answer tickets and approve password resets without ever seeing the user's password. The server has a Persian admin panel, monitoring with SMS alerts and a deployment with backups and automatic rollback.
 
 ## Features
 
@@ -32,16 +35,22 @@ A Django/DRF backend on PostgreSQL and Redis handles only one-time-code login, r
 - "Safe test" that checks readiness without sending a real SMS
 - Emergency and shake logic in pure Kotlin modules with unit tests
 - Persian RTL interface built with Jetpack Compose
+- Published on Cafe Bazaar, with updates through the store
+- Optional account with SMS-code sign-in and password recovery
+- Support tickets, referral points and an update notice
+- Contacts picked from the address book and one-tap battery-optimisation exemption
+- A separate support-staff app for tickets and password-reset approvals
+- Persian admin panel and server monitoring with SMS alerts
 
 ## Tech stack
 
-Kotlin, Jetpack Compose, Hilt, Room, Android Keystore, Foreground Service, Python, Django, DRF, PostgreSQL, Redis, RTL UI
+Kotlin, Jetpack Compose, Hilt, Room, Android Keystore, Foreground Service, WorkManager, Python, Django, DRF, PostgreSQL, Redis, Kavenegar SMS, Nginx, RTL UI
 
 ## My role
 
 End-to-end design and development of the Android app and backend
 
-_Release on Cafe Bazaar is in progress. The source code is private. The app does not replace the police or emergency services, and SMS delivery depends on the mobile network._
+_Published on Cafe Bazaar. The source code is private. The app does not replace the police or emergency services, and SMS delivery depends on the mobile network._
 
 ## Screenshots
 
